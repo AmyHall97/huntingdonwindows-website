@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker (static assets only) for the Huntingdon Windows funnel.
+  // Build command: npm run build   |   Deploy command: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "huntingdon-windows-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

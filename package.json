@@ -1,0 +1,17 @@
+{
+  "name": "huntingdon-windows-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Huntingdon Windows – 2-page guide-price lead funnel (static, Vite, Cloudflare Worker assets)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "wrangler": "^4.20.0"
+  }
+}
