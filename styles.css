@@ -473,3 +473,17 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Thank-you page: bigger "Thank you – your enquiry is in" line */
+.p2-head .eyebrow--thanks {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin-bottom: 14px;
+}
+@media (min-width: 768px) {
+  .p2-head .eyebrow--thanks {
+    font-size: 1.5rem;
+  }
+}
