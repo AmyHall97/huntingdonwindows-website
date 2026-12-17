@@ -4,15 +4,16 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
-// Rewrites clean URLs to the Page 2 file so /price-guide works in
+// Rewrites clean URLs (/thank-you, /price-guide, /guide-price) to their .html files so they work in
 // `npm run dev`, `npm run preview` and Bolt's preview window.
 // (On Cloudflare, wrangler's html_handling does the same job.)
 function cleanUrls() {
   const rewrite = (req, _res, next) => {
     const path = (req.url || '').split('?')[0].split('#')[0];
     const query = (req.url || '').slice(path.length);
-    if (/^\/(price-guide|guide-price)\/?$/.test(path)) {
-      req.url = '/price-guide.html' + query;
+    const m = path.match(/^\/(thank-you|price-guide|guide-price)\/?$/);
+    if (m) {
+      req.url = '/' + m[1] + '.html' + query;
     }
     next();
   };
@@ -38,6 +39,7 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         priceGuide: resolve(root, 'price-guide.html'),
         guidePrice: resolve(root, 'guide-price.html'),
+        thankYou: resolve(root, 'thank-you.html'),
         notFound: resolve(root, '404.html'),
       },
     },
