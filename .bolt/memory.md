@@ -2,27 +2,30 @@
 
 ## Product intent & audience
 
-- Site includes a thank-you page (`thank-you.html`) shown after an enquiry submission; targets customers checking their submission status on mobile and desktop.
+- Site is for Huntingdon Windows (free-survey.huntingdonwindows.uk); enquiry page (`index.html`) drives homeowners to book a free survey via buttons that link to `#form` and an embedded form.
+- Thank-you page (`thank-you.html`) shown after enquiry submission; targets customers checking submission status on mobile and desktop.
 
 ## Brand personality & voice
 
-- Confirmation copy is friendly and brief ("Thank you – your enquiry is in").
+- CTA copy style is direct, benefit-led, sentence/title case (e.g. "Get Your No-Obligation Appointment" replaced "Book Your Free Survey" across all 5 CTAs).
+- Confirmation copy on thank-you page is friendly and brief ("Thank you – your enquiry is in").
 
 ## Visual design & UX direction
 
-- Header on the thank-you page uses a `.p2-head` block with an `.eyebrow` text pattern; eyebrow lines are small, letter-spaced labels.
-- Page background around the header is dark enough that white text is the correct choice for headings/eyebrows there.
-- Yellow is reserved as an accent for buttons and badges only — not for headline text.
-- Responsive: 768px is the mobile/desktop breakpoint in use.
-- Existing global styles live in `styles.css`; page/section-scoped classes (e.g. `.p2-head`) are the pattern for page-specific tweaks.
+- Buttons are pill-shaped; yellow is reserved as accent for buttons and badges only — not headline text.
+- Thank-you header uses `.p2-head` block with `.eyebrow` pattern (small, letter-spaced labels); header background is dark enough for white text.
+- Responsive breakpoint: 768px. Global styles in `styles.css`; page-scoped classes (e.g. `.p2-head`) for page-specific tweaks.
+- UX rule: long CTA labels must fit at 375px mobile width; wrapping to two lines is acceptable — avoid `white-space: nowrap` on buttons with long text.
 
 ## Decisions, constraints & rationale
 
-- Enlarged the thank-you eyebrow line via a dedicated `eyebrow--thanks` class (block display, ~1.15rem mobile / 1.5rem ≥768px, white, letter-spaced), scoped to `.p2-head` so only that page/line is affected.
-- Scope is strictly limited: no changes to other text, colours, buttons, calendar embed, or other pages; no new links or contact details may be added to this page.
+- All 5 CTAs (hero button, form section heading, "How it works" button, "Why homeowners choose us" button, closing section button) use identical wording; all link to `#form`; no aria-label/title attributes carried old text.
+- Hero button's `white-space: nowrap` was removed so the longer label wraps on mobile; design, colours, fonts, tracking, embedded form untouched.
+- Thank-you eyebrow enlarged via `eyebrow--thanks` class (~1.15rem mobile / 1.5rem ≥768px, white, letter-spaced), scoped to `.p2-head`.
+- Scope discipline: no new links/contact details on thank-you page; calendar embed there stays untouched.
 
 ## Open questions & assumptions
 
 - No authoritative `.bolt/prompt` instructions exist yet; global preferences may be added later.
-- Assumed the calendar embed on the thank-you page should remain untouched (per user rule) — its styling/config is not yet documented here.
-- Exact overall brand palette beyond white text + yellow button/badge accent is not yet recorded.
+- Calendar embed styling/config on thank-you page not yet documented (assumed untouched).
+- Exact full brand palette beyond white text + yellow accent not yet recorded.
